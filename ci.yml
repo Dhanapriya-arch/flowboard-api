@@ -1,0 +1,18 @@
+name: build
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore src/FlowBoard.Api/FlowBoard.Api.csproj
+      - run: dotnet build src/FlowBoard.Api/FlowBoard.Api.csproj --no-restore --configuration Release
+      - run: dotnet test tests/FlowBoard.Api.Tests/FlowBoard.Api.Tests.csproj --configuration Release
+
